@@ -1,11 +1,10 @@
-from swarm_rescue.solutions.my_drone_random import MyDroneRandom
+from swarm_rescue.solutions.my_drone_rescue import MyDroneRescue
 
 
-class MyDroneEval(MyDroneRandom):
+class MyDroneEval(MyDroneRescue):
     """
-    Evaluation drone class that inherits from MyDroneRandom.
-
-    This class can be extended to implement custom evaluation logic.
+    Evaluation drone class. The launcher instantiates this one, so whatever we
+    want graded just needs to live in (or be inherited by) here.
     """
 
     pass

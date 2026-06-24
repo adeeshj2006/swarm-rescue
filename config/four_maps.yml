@@ -1,0 +1,30 @@
+# Recording plan: 4 diverse scenarios that show the approach off.
+#   1. single drone, no zones   -> mapping + A* + grab, all clearly visible
+#   2. 10 drones, no zones       -> swarm + shared map + parallel rescue
+#   3. 10 drones, big map         -> large-scale shared map filling in, many A* paths
+#   4. 10 drones, all zones       -> robustness: no-comms, no-GPS, kill zone
+#
+# (MapIntermediate01 is the only built-in single-drone map.)
+stat_saving_enabled: false
+video_capture_enabled: false
+
+evaluation_plan:
+  - map_name: MapIntermediate01      # 1 drone, small map
+    nb_rounds: 1
+    config_weight: 1
+    zones_config: []
+
+  - map_name: MapIntermediate02      # 10 drones
+    nb_rounds: 1
+    config_weight: 1
+    zones_config: []
+
+  - map_name: MapMedium01            # 10 drones, large map
+    nb_rounds: 1
+    config_weight: 1
+    zones_config: []
+
+  - map_name: MapMedium02            # 10 drones, all special zones
+    nb_rounds: 1
+    config_weight: 1
+    zones_config: [NO_COM_ZONE, NO_GPS_ZONE, KILL_ZONE]
